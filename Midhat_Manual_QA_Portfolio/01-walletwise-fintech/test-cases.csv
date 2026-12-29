@@ -1,0 +1,16 @@
+ID,Module,Scenario,Precondition,Steps,Test data,Expected result,Priority,Type
+WW-001,Login,Login with valid credentials,Active demo user,Enter valid credentials; tap Login,Valid demo account,Dashboard opens,High,Positive
+WW-002,Login,Incorrect password,Registered demo user,Enter wrong password; submit,Wrong password,Error appears; session is not created,High,Negative
+WW-003,Login,Empty mandatory fields,Login screen,Submit with fields empty,Blank,Required-field messages appear,Medium,Negative
+WW-004,Login,Logout,Logged-in user,Open menu; select Logout,N/A,Session ends and login screen appears,High,Functional
+WW-005,Wallet,Display balance,User has seeded balance,Open dashboard,Seeded PKR balance,Balance matches seeded test data,High,Positive
+WW-006,Wallet,Balance after transfer,Transfer completed,Note balance; complete transfer; revisit dashboard,Transfer 500 PKR,Balance reflects debit,High,Regression
+WW-007,Transfer,Valid wallet transfer,Sufficient funds; recipient exists,Enter recipient and amount; review; confirm,500 PKR,One transfer completes with reference,Critical,Positive
+WW-008,Transfer,Insufficient balance,Balance lower than transfer,Attempt transfer above balance,Balance 200; transfer 500,Transfer rejected; balance unchanged,Critical,Negative
+WW-009,Transfer,Zero transfer amount,Logged-in user,Enter 0 and continue,0,Submission blocked with validation,High,Boundary
+WW-010,Transfer,Negative transfer amount,Logged-in user,Enter -10 and continue,-10,Negative amount rejected,High,Negative
+WW-011,Transfer,Repeated confirmation tap,Confirmation screen open,Tap confirm repeatedly during processing,Valid transfer,Only one transaction is created,Critical,Negative
+WW-012,History,Transaction list,Seeded transactions exist,Open history,Seeded records,"Correct amount, date, status and reference shown",Medium,Positive
+WW-013,History,Empty transaction list,No transaction records,Open history,No records,Empty state shown; app remains stable,Low,Negative
+WW-014,Network,Network lost during transfer,Transfer flow open,Disable network; attempt confirmation,Valid transfer,Clear error; outcome not falsely shown as success,High,Negative
+WW-015,Mobile UI,Small-screen layout,App installed on supported device,Check dashboard and transfer screen,Small display,No clipped text or overlapping controls,Medium,Compatibility

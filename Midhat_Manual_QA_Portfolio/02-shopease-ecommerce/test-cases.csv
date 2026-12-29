@@ -1,0 +1,15 @@
+ID,Module,Scenario,Precondition,Steps,Test data,Expected result,Priority,Type
+SE-001,Search,Search existing product,Catalog has product,Enter product name; submit,Wireless mouse,Relevant matching products appear,High,Positive
+SE-002,Search,Search with no matches,Catalog available,Search random unavailable term,zz-no-product-123,No-results message appears,Medium,Negative
+SE-003,Search,Search with leading/trailing spaces,Catalog has product,Search with spaces around name,  phone case  ,Search handles spaces and returns relevant result,Low,Boundary
+SE-004,Product,Open product details,Product exists,Select product card,Product A,"Correct title, price, image and description shown",High,Functional
+SE-005,Cart,Add item to cart,Product in stock,Tap Add to Cart,1 item,Cart count and item details update,High,Positive
+SE-006,Cart,Increase quantity,Item in cart,Increase quantity by one,Qty 2,Subtotal recalculates correctly,High,Functional
+SE-007,Cart,Remove item,Item in cart,Tap Remove,Product A,Item is removed and total recalculates,Medium,Functional
+SE-008,Cart,Add out-of-stock product,Product unavailable,Attempt add to cart,Out-of-stock item,Action blocked with clear availability message,High,Negative
+SE-009,Checkout,Checkout with required details,Cart contains item,Proceed; fill valid delivery details,Valid demo address,Order review page displays correct details,High,Positive
+SE-010,Checkout,Submit missing address,Cart contains item,Leave address blank; continue,Blank address,Required-field validation appears,High,Negative
+SE-011,Checkout,Apply invalid coupon,Cart contains eligible item,Enter invalid coupon,INVALID123,Coupon rejected; total remains correct,Medium,Negative
+SE-012,Checkout,Verify order total,Cart contains multiple items,"Compare item subtotal, shipping and total",Known test prices,Total equals applicable subtotal plus shipping/tax minus discount,Critical,Calculation
+SE-013,Orders,View order history,User has prior orders,Open My Orders,Seeded order,"Correct order number, date and status shown",Medium,Positive
+SE-014,Session,Cart persists after login,Items added before login,Login and revisit cart,One demo item,Cart behaviour matches approved requirements,Medium,Regression

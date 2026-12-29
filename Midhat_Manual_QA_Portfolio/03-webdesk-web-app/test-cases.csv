@@ -1,0 +1,15 @@
+ID,Module,Scenario,Precondition,Steps,Test data,Expected result,Priority,Type
+WD-001,Registration,Submit valid registration form,Registration page open,Fill all mandatory fields; submit,Valid demo details,Account is created or confirmation is shown,High,Positive
+WD-002,Registration,Submit with missing required field,Registration page open,Leave email blank; submit,Blank email,Required-field validation appears,High,Negative
+WD-003,Registration,Invalid email format,Registration page open,Enter malformed email; submit,abc@,Email validation appears,Medium,Negative
+WD-004,Form,Maximum field length,Form open,Enter text beyond documented maximum,Over-limit string,Input is constrained or validation appears per requirements,Medium,Boundary
+WD-005,Form,Trim whitespace,Form open,Enter spaces before/after valid text,  Midhat  ,Input is handled according to requirements; no unintended mismatch,Low,Boundary
+WD-006,Session,Session expires,User logged in,Wait for configured timeout; navigate to protected page,Expired session,User is asked to authenticate again,High,Security-related functional
+WD-007,Session,Back button after logout,User logged out,Press browser Back,N/A,Protected content is not exposed; login required,High,Regression
+WD-008,Navigation,Open each primary menu link,Portal available,Click each primary navigation item,N/A,Correct page opens; no broken link,Medium,Functional
+WD-009,UI,Check layout at desktop width,Portal available,Inspect common pages at supported desktop viewport,Desktop viewport,No overlapping or clipped UI,Medium,Compatibility
+WD-010,UI,Check layout at mobile width,Portal available,Inspect common pages at supported mobile viewport,Mobile viewport,Responsive layout remains usable,Medium,Compatibility
+WD-011,Browser,Cross-browser smoke check,Supported browsers installed,Open login and dashboard in each supported browser,Chrome/Firefox/Edge as supported,Core screens and actions work consistently,Medium,Compatibility
+WD-012,Error handling,Handle unavailable page,Portal available,Navigate to a non-existent route,/not-a-real-page,Helpful not-found page appears; app does not crash,Low,Negative
+WD-013,Accessibility,Keyboard navigation,Portal available,"Use Tab, Shift+Tab and Enter across form",Keyboard only,Interactive controls can be reached and used in logical order,Medium,Usability
+WD-014,File upload,Reject unsupported file type,Upload form available,Upload unsupported file type,sample.exe,File is rejected with clear validation,High,Negative
